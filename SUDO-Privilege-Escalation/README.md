@@ -8,6 +8,7 @@ Sudo privilege escalation occurs when users exploit sudo command misconfiguratio
 - [Spawning Root Access via Sudo Privilege Escalation](Spawning-Root-Access-via-Sudo-Privilege-Escalation.md) — Method 1 - Specially Crafted RPM Package
 - [Sudo Custom Binaries / Scripts Privilege Escalation](Sudo-Custom-binaries-scripts-Privilege-Escalation.md) — This guide explains common privilege-escalation scenarios involving custom binaries or scripts allowed to run as root via /etc/sudoers.
 - [Sudo Version and Policy Bypasses](Sudo-Version-and-Policy-Bypasses.md) — If a sudoers rule allows running a command as **any user except root** (e.g.
+- [Writable sudoers Privilege Escalation](Writable-sudoers-Privilege-Escalation.md) — Also check whether /etc/sudoers #includedirs a directory you can write to.
 
 ## Navigation
 - [Linux Privilege Escalation (module root)](../README.md)

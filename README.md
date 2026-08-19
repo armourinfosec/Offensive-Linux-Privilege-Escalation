@@ -62,6 +62,14 @@ A structured, hands-on reference on **escalating from a low-privileged Linux foo
 | [Screen & Tmux Hijacking](Screen-and-Tmux-Session-Hijacking.md) · [D-Bus](D-Bus-Privilege-Escalation.md) | Session and IPC abuse |
 | [MySQL UDF Exploitation](MySQL-User-Defined-Function-(UDF)-Exploitation.md) | DB-to-OS root |
 
+### More techniques & recent CVEs
+
+| Note | Covers |
+|------|--------|
+| [Sudo chroot (CVE-2025-32462/63)](Sudo-chroot-CVE-2025-32462-32463.md) · [udisks/PAM (CVE-2025-6018/19)](Udisks-PAM-Chain-CVE-2025-6018-6019.md) · [Below symlink (CVE-2025-27591)](Below-Symlink-CVE-2025-27591.md) | 2025 local-root CVEs |
+| [Writable sudoers](SUDO-Privilege-Escalation/Writable-sudoers-Privilege-Escalation.md) · [SSH Agent Hijacking](SSH-Agent-Hijacking.md) · [Python Library-Path Hijacking](Python-Library-Path-Hijacking.md) | sudoers/agent/interpreter abuse |
+| [at & systemd-run Jobs](Cron-Jobs-and-Systemd-Timers/At-and-Systemd-Run-Jobs.md) · [Rsync Wildcard Injection](Rsync-Wildcard-Injection.md) · [Logrotate (Logrotten)](Logrotate-Logrotten.md) · [Snap Dirty Sock](Snap-Dirty-Sock.md) | schedulers, wildcards, log races, snapd |
+
 ### Credential mining
 
 | Note | Covers |
@@ -74,6 +82,7 @@ A structured, hands-on reference on **escalating from a low-privileged Linux foo
 |------|--------|
 | [Linux Hardening](Linux-Hardening.md) | Defensive checklist closing every vector |
 | [Labs](Labs/README.md) | Lab setup, guided walkthroughs, and skills assessments |
+| [Flashcards](Flashcards/README.md) | Spaced-repetition revision decks (Q::A) |
 
 ## How to read
 

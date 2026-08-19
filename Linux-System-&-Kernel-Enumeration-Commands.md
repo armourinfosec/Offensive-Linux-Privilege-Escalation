@@ -140,6 +140,26 @@ ls /boot | grep vmlinuz-
 
 These commands collectively enumerate a Linux system’s OS, kernel, package details, distribution, and boot environment, supporting privilege escalation assessments, vulnerability research, and system auditing.
 
+## From kernel version to an exploit
+
+The kernel string is not trivia — it selects your exploit. Feed `uname -r`/`systeminfo` to an automated suggester, then confirm against the module's kernel notes:
+
+```bash
+# offline exploit suggestion from the running kernel
+./linux-exploit-suggester.sh
+# or map the uname string to a CVE by hand
+uname -r
+```
+
+| Kernel range (approx.) | Candidate exploit |
+|------------------------|-------------------|
+| 5.8 – 5.16.11 / 5.15.25 / 5.10.102 | [DirtyPipe CVE 2022 0847](DirtyPipe-CVE-2022-0847.md) |
+| 5.11 – 6.2 (userns on) | [OverlayFS Privilege Escalation](OverlayFS-Privilege-Escalation.md) (CVE-2023-0386) |
+| any with `pkexec` (pre-2022 patch) | [PwnKit (CVE 2021 4034)](PwnKit-(CVE-2021-4034).md) |
+| 2.6.22 – 4.8 (pre-patch) | [Kernel Exploitation Using Dirty COW Vulnerability](Kernel-Exploitation-Using-Dirty-COW-Vulnerability.md) |
+
+A host with almost no hotfixes (`rpm -qa | grep kernel` / `dpkg -l | grep linux-image` showing one old build) is a strong signal to reach for a kernel exploit rather than hunting misconfigurations.
+
 ### References
 
 - [VulnHub: Escalate My Privileges 1](https://www.vulnhub.com/entry/escalate-my-privileges-1,448/)

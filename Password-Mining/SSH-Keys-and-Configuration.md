@@ -109,6 +109,27 @@ Host keys are used by the server to establish its identity and enable encrypted 
 
 - Standard SSH and Linux security administration documentation.
 
+## Reusing a recovered private key
+
+A readable private key is a login — fix its permissions (SSH refuses world-readable keys) and use it:
+
+```bash
+chmod 600 ./id_rsa
+ssh -i ./id_rsa user@target
+```
+
+If the key is passphrase-protected, crack it offline — convert with `ssh2john` and run John/Hashcat (Cracking SSH Private Keys with Hashcat):
+
+```bash
+ssh2john id_rsa > id_rsa.hash && john id_rsa.hash
+```
+
+Check `authorized_keys` across users to see **where** a key grants access (it may open a more privileged account), and remember a running **SSH agent** can be hijacked without the key file at all — see [SSH Agent Hijacking](../SSH-Agent-Hijacking.md).
+
+## Detection and defenses
+
+- **Detection:** reads of other users' `id_rsa`/`.ssh` directories, new `authorized_keys` entries, logins from unusual sources.
+- **Defenses:** private keys `0600`, `.ssh` `0700`, passphrase-protect keys, prefer per-host keys and certificate auth, and avoid agent forwarding onto untrusted hosts.
 ## Related
 - [Configuration Files](Configuration-Files.md) — sibling config-file creds
 - Cracking SSH Private Keys with Hashcat — crack passphrase-protected keys
